@@ -1,66 +1,118 @@
 .summary {
+  width: 100%;
   max-width: 720px;
-  margin: 2rem auto;
-  padding: 1.5rem 2rem;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  margin: 1rem auto;
+  padding: 1.15rem 1rem;
+  background: var(--di-surface, #ffffff);
+  border: 1px solid var(--di-border, #e2e8f0);
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  font-family: system-ui, -apple-system, sans-serif;
-  color: #1e293b;
+  box-shadow: 0 4px 12px rgba(15, 34, 53, 0.05);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--di-text, #1e293b);
   line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.summary img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 240px;
+  margin: 0 auto 1rem;
+  border-radius: 8px;
+  object-fit: contain;
+  border: 1px solid var(--di-border, #e2e8f0);
+  background: var(--di-surface-subtle, #eef4f8);
 }
 
 .summary h2 {
-  margin-top: 0;
-  font-size: 1.5rem;
-  color: #0f172a;
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+  color: var(--di-text, #0f172a);
 }
 
 /* Left-align everything inside the Markdown container */
 .summary-content {
-text-align: left;
-color: #1e293b;
-line-height: 1.65;
+  text-align: left;
+  color: var(--di-text, #1e293b);
+  line-height: 1.65;
 }
 
 .summary-content h3 {
-margin-top: 1.5rem;
-margin-bottom: 0.5rem;
-font-size: 1.15rem;
-color: #4f46e5;
+  margin: 1.35rem 0 0.45rem;
+  font-size: 1.1rem;
+  color: var(--di-primary, #0f6cbd);
 }
 
 .summary-content p {
-margin: 0.5rem 0 1rem;
+  margin: 0.5rem 0 1rem;
 }
 
 /* Remove bullet icons and default left padding */
 .summary-content ul {
-list-style: none;
-padding-left: 0;
-margin: 0.5rem 0 1rem;
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5rem 0 1rem;
 }
 
 /* Slight indent for nested items without bullets */
 .summary-content ul ul {
-list-style: none;
-padding-left: 1rem;
-margin-top: 0.25rem;
-margin-bottom: 0.5rem;
+  list-style: none;
+  padding-left: 1rem;
+  margin: 0.25rem 0 0.5rem;
 }
 
 .summary-content li {
-margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
 }
 
 .summary-content strong {
-color: #0f172a;
-font-weight: 600;
+  color: var(--di-text, #0f172a);
+  font-weight: 600;
+}
+
+.summary-content pre,
+.summary-content table {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.summary-content pre {
+  padding: 0.75rem 0.9rem;
+  background: var(--di-surface-subtle, #eef4f8);
+  border: 1px solid var(--di-border, #e2e8f0);
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.summary-content code {
+  overflow-wrap: anywhere;
 }
 
 .summary-content hr {
-border: none;
-border-top: 1px solid #e2e8f0;
-margin: 1.25rem 0;
+  border: none;
+  border-top: 1px solid var(--di-border, #e2e8f0);
+  margin: 1.25rem 0;
+}
+
+/* iPad / Tablet & Desktop */
+@media (min-width: 768px) {
+  .summary {
+    margin: 2rem auto;
+    padding: 1.5rem 2rem;
+  }
+
+  .summary img {
+    max-height: 320px;
+  }
+
+  .summary h2 {
+    font-size: 1.5rem;
+  }
+
+  .summary-content h3 {
+    margin-top: 1.5rem;
+    font-size: 1.15rem;
+  }
 }

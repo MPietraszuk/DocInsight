@@ -1,0 +1,68 @@
+.file-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px 20px;
+  text-align: center;
+  background: var(--di-surface);
+  border: 2px dashed var(--di-border);
+  border-radius: 14px;
+}
+
+.file-upload-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choose-file-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 280px;
+  min-height: 48px;
+  padding: 12px 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0f6cbd 0%, #0b84a5 100%);
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(15, 108, 189, 0.22);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.choose-file-btn:hover {
+  filter: brightness(1.05);
+  box-shadow: 0 8px 20px rgba(15, 108, 189, 0.28);
+}
+
+.choose-file-btn:active {
+  transform: scale(0.98);
+}
+
+.file-upload-input:focus-visible + .choose-file-btn,
+.choose-file-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--di-focus), 0 6px 16px rgba(15, 108, 189, 0.22);
+}
+
+@media (min-width: 768px) {
+  .file-upload {
+    padding: 48px 32px;
+  }
+
+  .choose-file-btn {
+    width: auto;
+    min-width: 200px;
+  }
+}

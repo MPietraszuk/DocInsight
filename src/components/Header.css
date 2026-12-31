@@ -1,35 +1,124 @@
 .header {
-text-align: center;
-margin-bottom: 1.5rem;
+  margin-bottom: 20px;
 }
 
-/* Aligns logo and text side by side */
 .header-brand {
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
 }
 
-/* Controls the logo size */
 .header-logo {
-width: 200px;
-height: 200px;
-object-fit: contain;
+  display: block;
+  width: auto;
+  max-width: min(260px, 100%);
+  height: auto;
+  max-height: 56px;
+  object-fit: contain;
 }
 
-.header-text {
-text-align: left;
+.header-api-key {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--di-surface);
+  border: 1px solid var(--di-border);
+  border-radius: var(--di-radius);
 }
 
-.header-text h1 {
-margin: 0;
-font-size: 2rem;
-line-height: 1.2;
+.header-api-key input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 16px; /* Prevents iOS Safari zoom */
+  color: var(--di-text);
+  background: var(--di-surface-subtle);
+  border: 1px solid var(--di-border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-.header-text p {
-margin: 0.25rem 0 0;
-color: #64748b;
-font-size: 0.95rem;
+.header-api-key input:focus {
+  background: var(--di-surface);
+  border-color: var(--di-primary);
+  box-shadow: var(--di-focus);
+}
+
+.header-api-key-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+.header-api-key button {
+  min-height: 42px;
+  padding: 0 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+/* Show / Hide button */
+.header-api-key button:first-of-type {
+  color: var(--di-primary);
+  background: var(--di-primary-tint);
+  border: 1px solid rgba(15, 108, 189, 0.28);
+}
+
+.header-api-key button:first-of-type:hover {
+  background: rgba(15, 108, 189, 0.18);
+}
+
+/* Clear button */
+.header-api-key button:nth-of-type(2) {
+  color: var(--di-danger-text);
+  background: var(--di-danger-bg);
+  border: 1px solid var(--di-danger-border);
+}
+
+.header-api-key button:nth-of-type(2):hover {
+  background: #fee2e2;
+}
+
+.header-api-key button:focus-visible {
+  outline: none;
+  box-shadow: var(--di-focus);
+}
+
+.header hr {
+  margin-top: 16px;
+  border: 0;
+  border-top: 1px solid var(--di-border);
+}
+
+/* iPad / Tablet & Desktop */
+@media (min-width: 768px) {
+  .header-brand {
+    justify-content: flex-start;
+    margin-bottom: 0;
+  }
+
+  .header-api-key {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 12px;
+  }
+
+  .header-api-key input {
+    flex: 1 1 auto;
+    min-width: 220px;
+    min-height: 40px;
+    font-size: 0.95rem;
+  }
+
+  .header-api-key button {
+    min-height: 40px;
+    white-space: nowrap;
+  }
 }
