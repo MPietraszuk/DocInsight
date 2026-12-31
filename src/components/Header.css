@@ -1,0 +1,35 @@
+.header {
+text-align: center;
+margin-bottom: 1.5rem;
+}
+
+/* Aligns logo and text side by side */
+.header-brand {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 0.75rem;
+}
+
+/* Controls the logo size */
+.header-logo {
+width: 200px;
+height: 200px;
+object-fit: contain;
+}
+
+.header-text {
+text-align: left;
+}
+
+.header-text h1 {
+margin: 0;
+font-size: 2rem;
+line-height: 1.2;
+}
+
+.header-text p {
+margin: 0.25rem 0 0;
+color: #64748b;
+font-size: 0.95rem;
+}
