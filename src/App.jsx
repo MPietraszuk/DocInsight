@@ -1,14 +1,16 @@
+import { useEffect, useState } from "react";
 import Header from "./components/Header";
 import FileUpload from "./components/FileUpload";
 import GoBack from "./components/GoBack";
 import Summary from "./components/Summary";
 import Chat from "./components/Chat";
-import { useEffect, useState } from "react";
+import Feedback from "./components/Feedback";
 
 const STORAGE_KEY = "docinsight_api_key";
 
 function App() {
   const [uploadedFile, setUploadedFile] = useState(null);
+  const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [apiKey, setApiKey] = useState(() => {
     try {
       return sessionStorage.getItem(STORAGE_KEY) ?? "";
@@ -42,6 +44,7 @@ function App() {
         apiKey={apiKey}
         onApiKeyChange={setApiKey}
         onGoHome={handleGoBack}
+        onFeedbackClick={() => setIsFeedbackOpen(true)}
       />
       {uploadedFile ? (
         <>
@@ -53,6 +56,10 @@ function App() {
       ) : (
         <FileUpload setFile={setUploadedFile} />
       )}
+      <Feedback
+        isOpen={isFeedbackOpen}
+        onClose={() => setIsFeedbackOpen(false)}
+      />
     </main>
   );
 }
