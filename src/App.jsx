@@ -6,6 +6,7 @@ import Summary from "./components/Summary";
 import Chat from "./components/Chat";
 import Feedback from "./components/Feedback";
 import GetAPIKey from "./components/GetAPIKey";
+import Footer from "./components/Footer";
 
 const STORAGE_KEY = "docinsight_api_key";
 
@@ -67,6 +68,7 @@ function App() {
         isOpen={isFeedbackOpen}
         onClose={() => setIsFeedbackOpen(false)}
       />
+      <Footer />
     </main>
   );
 }
