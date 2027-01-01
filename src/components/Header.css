@@ -2,20 +2,82 @@
   margin-bottom: 20px;
 }
 
-.header-brand {
+.menu-bar {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
   margin-bottom: 12px;
 }
 
+.header-brand {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.header-logo-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  margin: -4px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.header-logo-btn:hover {
+  opacity: 0.9;
+}
+
+.header-logo-btn:active {
+  transform: scale(0.98);
+}
+
+.header-logo-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--di-focus, 0 0 0 3px rgba(15, 108, 189, 0.25));
+}
+
+/* ~20% larger than the previous 56px / 260px cap */
 .header-logo {
   display: block;
   width: auto;
-  max-width: min(260px, 100%);
+  max-width: min(312px, 68vw);
   height: auto;
-  max-height: 56px;
+  max-height: 67px;
   object-fit: contain;
+}
+
+.feedback-btn {
+  flex-shrink: 0;
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--di-primary, #0f6cbd);
+  background: var(--di-surface, #ffffff);
+  border: 1px solid var(--di-border, #d2dfea);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(15, 34, 53, 0.04);
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.feedback-btn:hover {
+  background: var(--di-primary-tint, rgba(15, 108, 189, 0.1));
+  border-color: var(--di-primary, #0f6cbd);
+}
+
+.feedback-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--di-focus, 0 0 0 3px rgba(15, 108, 189, 0.25));
 }
 
 .header-api-key {
@@ -23,9 +85,9 @@
   flex-direction: column;
   gap: 8px;
   padding: 12px;
-  background: var(--di-surface);
-  border: 1px solid var(--di-border);
-  border-radius: var(--di-radius);
+  background: var(--di-surface, #ffffff);
+  border: 1px solid var(--di-border, #d2dfea);
+  border-radius: var(--di-radius, 10px);
 }
 
 .header-api-key input {
@@ -33,18 +95,18 @@
   min-height: 44px;
   padding: 10px 12px;
   font-size: 16px; /* Prevents iOS Safari zoom */
-  color: var(--di-text);
-  background: var(--di-surface-subtle);
-  border: 1px solid var(--di-border);
+  color: var(--di-text, #0f2235);
+  background: var(--di-surface-subtle, #eef4f8);
+  border: 1px solid var(--di-border, #d2dfea);
   border-radius: 8px;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
 .header-api-key input:focus {
-  background: var(--di-surface);
-  border-color: var(--di-primary);
-  box-shadow: var(--di-focus);
+  background: var(--di-surface, #ffffff);
+  border-color: var(--di-primary, #0f6cbd);
+  box-shadow: var(--di-focus, 0 0 0 3px rgba(15, 108, 189, 0.25));
 }
 
 .header-api-key-actions {
@@ -66,8 +128,8 @@
 
 /* Show / Hide button */
 .header-api-key button:first-of-type {
-  color: var(--di-primary);
-  background: var(--di-primary-tint);
+  color: var(--di-primary, #0f6cbd);
+  background: var(--di-primary-tint, rgba(15, 108, 189, 0.1));
   border: 1px solid rgba(15, 108, 189, 0.28);
 }
 
@@ -77,9 +139,9 @@
 
 /* Clear button */
 .header-api-key button:nth-of-type(2) {
-  color: var(--di-danger-text);
-  background: var(--di-danger-bg);
-  border: 1px solid var(--di-danger-border);
+  color: var(--di-danger-text, #b91c1c);
+  background: var(--di-danger-bg, #fef2f2);
+  border: 1px solid var(--di-danger-border, #fecaca);
 }
 
 .header-api-key button:nth-of-type(2):hover {
@@ -88,20 +150,24 @@
 
 .header-api-key button:focus-visible {
   outline: none;
-  box-shadow: var(--di-focus);
+  box-shadow: var(--di-focus, 0 0 0 3px rgba(15, 108, 189, 0.25));
 }
 
 .header hr {
   margin-top: 16px;
   border: 0;
-  border-top: 1px solid var(--di-border);
+  border-top: 1px solid var(--di-border, #d2dfea);
 }
 
 /* iPad / Tablet & Desktop */
 @media (min-width: 768px) {
-  .header-brand {
-    justify-content: flex-start;
-    margin-bottom: 0;
+  .menu-bar {
+    margin-bottom: 14px;
+  }
+
+  .header-logo {
+    max-width: 312px;
+    max-height: 100px;
   }
 
   .header-api-key {
@@ -115,6 +181,11 @@
     min-width: 220px;
     min-height: 40px;
     font-size: 0.95rem;
+  }
+
+  .header-api-key-actions {
+    display: flex;
+    flex-shrink: 0;
   }
 
   .header-api-key button {

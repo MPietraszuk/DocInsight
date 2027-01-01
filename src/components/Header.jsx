@@ -2,14 +2,39 @@ import { useState } from "react";
 import logo from "../assets/DocInsightLogo.png";
 import "./Header.css";
 
-function Header({ apiKey = "", onApiKeyChange }) {
+function Header({ apiKey = "", onApiKeyChange, onGoHome, onFeedbackClick }) {
   const [showKey, setShowKey] = useState(false);
+
+  function handleFeedback() {
+    if (onFeedbackClick) {
+      onFeedbackClick();
+      return;
+    }
+    window.open(
+      "mailto:feedback@docinsight.app?subject=DocInsight%20Feedback",
+      "_blank",
+      "noopener,noreferrer",
+    );
+  }
 
   return (
     <header className="header">
-      <div className="header-brand">
-        <img src={logo} alt="DocInsight Logo" className="header-logo" />
-      </div>
+      <nav className="menu-bar" aria-label="Primary navigation">
+        <div className="header-brand">
+          <button
+            type="button"
+            className="header-logo-btn"
+            onClick={onGoHome}
+            aria-label="DocInsight home"
+          >
+            <img src={logo} alt="DocInsight Logo" className="header-logo" />
+          </button>
+        </div>
+
+        <button type="button" className="feedback-btn" onClick={handleFeedback}>
+          Feedback
+        </button>
+      </nav>
 
       {onApiKeyChange && (
         <div className="header-api-key">
@@ -25,20 +50,22 @@ function Header({ apiKey = "", onApiKeyChange }) {
             autoComplete="off"
             spellCheck={false}
           />
-          <button type="button" onClick={() => setShowKey((prev) => !prev)}>
-            {showKey ? "Hide" : "Show"}
-          </button>
-          {apiKey && (
-            <button
-              type="button"
-              onClick={() => {
-                setShowKey(false);
-                onApiKeyChange("");
-              }}
-            >
-              Clear
+          <div className="header-api-key-actions">
+            <button type="button" onClick={() => setShowKey((prev) => !prev)}>
+              {showKey ? "Hide" : "Show"}
             </button>
-          )}
+            {apiKey && (
+              <button
+                type="button"
+                onClick={() => {
+                  setShowKey(false);
+                  onApiKeyChange("");
+                }}
+              >
+                Clear
+              </button>
+            )}
+          </div>
         </div>
       )}
 

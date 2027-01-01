@@ -38,7 +38,11 @@ function App() {
 
   return (
     <main className="container">
-      <Header apiKey={apiKey} onApiKeyChange={setApiKey} />
+      <Header
+        apiKey={apiKey}
+        onApiKeyChange={setApiKey}
+        onGoHome={handleGoBack}
+      />
       {uploadedFile ? (
         <>
           <GoBack onGoBack={handleGoBack} placement="top" />
