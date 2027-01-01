@@ -1,5 +1,6 @@
 import Header from "./components/Header";
 import FileUpload from "./components/FileUpload";
+import GoBack from "./components/GoBack";
 import Summary from "./components/Summary";
 import Chat from "./components/Chat";
 import { useEffect, useState } from "react";
@@ -28,13 +29,22 @@ function App() {
     }
   }, [apiKey]);
 
+  function handleGoBack() {
+    if (uploadedFile?.imageUrl?.startsWith("blob:")) {
+      URL.revokeObjectURL(uploadedFile.imageUrl);
+    }
+    setUploadedFile(null);
+  }
+
   return (
     <main className="container">
       <Header apiKey={apiKey} onApiKeyChange={setApiKey} />
       {uploadedFile ? (
         <>
+          <GoBack onGoBack={handleGoBack} placement="top" />
           <Summary file={uploadedFile} apiKey={apiKey} />
           <Chat file={uploadedFile} apiKey={apiKey} />
+          <GoBack onGoBack={handleGoBack} placement="bottom" />
         </>
       ) : (
         <FileUpload setFile={setUploadedFile} />

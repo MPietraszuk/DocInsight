@@ -1,0 +1,82 @@
+.go-back {
+  width: 100%;
+  max-width: 720px;
+  margin: 0.75rem auto;
+}
+
+.go-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--di-text, #0f2235);
+  background: var(--di-surface, #ffffff);
+  border: 1px solid var(--di-border, #d2dfea);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(15, 34, 53, 0.04);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.go-back-btn:hover {
+  background: var(--di-surface-subtle, #eef4f8);
+  border-color: var(--di-primary, #0f6cbd);
+  color: var(--di-primary, #0f6cbd);
+}
+
+.go-back-btn:active {
+  transform: scale(0.98);
+}
+
+.go-back-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--di-focus, 0 0 0 3px rgba(15, 108, 189, 0.25));
+}
+
+.go-back-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+/* Top bar: between Header and Summary */
+.go-back--top {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0.25rem;
+  margin-bottom: 0.85rem;
+}
+
+/* Bottom bar: after Chat */
+.go-back--bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--di-border, #d2dfea);
+}
+
+.go-back--bottom .go-back-btn {
+  width: 100%;
+  background: var(--di-surface-subtle, #eef4f8);
+}
+
+@media (min-width: 768px) {
+  .go-back--top {
+    margin-bottom: 1.25rem;
+  }
+
+  .go-back--bottom {
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+  }
+
+  .go-back--bottom .go-back-btn {
+    width: auto;
+    min-width: 160px;
+  }
+}
