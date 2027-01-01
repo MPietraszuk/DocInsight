@@ -2,7 +2,13 @@ import { useState } from "react";
 import logo from "../assets/DocInsightLogo.png";
 import "./Header.css";
 
-function Header({ apiKey = "", onApiKeyChange, onGoHome, onFeedbackClick }) {
+function Header({
+  apiKey = "",
+  onApiKeyChange,
+  onGoHome,
+  onGetApiKeyClick,
+  onFeedbackClick,
+}) {
   const [showKey, setShowKey] = useState(false);
 
   function handleFeedback() {
@@ -31,9 +37,22 @@ function Header({ apiKey = "", onApiKeyChange, onGoHome, onFeedbackClick }) {
           </button>
         </div>
 
-        <button type="button" className="feedback-btn" onClick={handleFeedback}>
-          Feedback
-        </button>
+        <div className="menu-actions">
+          <button
+            type="button"
+            className="get-api-key-btn"
+            onClick={onGetApiKeyClick}
+          >
+            Get API Key
+          </button>
+          <button
+            type="button"
+            className="feedback-btn"
+            onClick={handleFeedback}
+          >
+            Feedback
+          </button>
+        </div>
       </nav>
 
       {onApiKeyChange && (

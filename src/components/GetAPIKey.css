@@ -1,0 +1,95 @@
+.get-api-key-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+  background: rgba(15, 34, 53, 0.58);
+  backdrop-filter: blur(3px);
+}
+
+.get-api-key-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 700px;
+  max-height: 90dvh;
+  background: var(--di-surface, #ffffff);
+  border: 1px solid var(--di-border, #d2dfea);
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(15, 34, 53, 0.25);
+  overflow: hidden;
+}
+
+.get-api-key-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--di-surface-subtle, #eef4f8);
+  border-bottom: 1px solid var(--di-border, #d2dfea);
+}
+
+.get-api-key-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: var(--di-text, #0f2235);
+}
+
+.get-api-key-close-btn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--di-text, #0f2235);
+  background: var(--di-surface, #ffffff);
+  border: 1px solid var(--di-border, #d2dfea);
+  border-radius: 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.get-api-key-close-btn:hover {
+  background: var(--di-danger-bg, #fef2f2);
+  border-color: var(--di-danger-border, #fecaca);
+  color: var(--di-danger-text, #b91c1c);
+}
+
+.get-api-key-close-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--di-focus, 0 0 0 3px rgba(15, 108, 189, 0.25));
+}
+
+.get-api-key-content {
+  padding: 24px 20px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  color: var(--di-text, #0f2235);
+}
+
+.get-api-key-content p {
+  margin: 0;
+  font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  .get-api-key-header {
+    padding: 16px 20px;
+  }
+
+  .get-api-key-content {
+    padding: 28px 24px;
+  }
+}
