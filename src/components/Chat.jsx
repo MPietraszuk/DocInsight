@@ -8,14 +8,18 @@ function Chat({ file, apiKey }) {
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [isSending, setIsSending] = useState(false);
+  const chatRef = useRef(null);
   const messagesEndRef = useRef(null);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({
+    const container = chatRef.current;
+    if (!container) return;
+
+    container.scrollTo({
+      top: container.scrollHeight,
       behavior: "smooth",
-      block: "nearest",
     });
-  }, [messages.length]);
+  }, [messages, isSending]);
 
   async function handleSendMessage() {
     const trimmed = input.trim();
@@ -29,6 +33,19 @@ function Chat({ file, apiKey }) {
           id: crypto.randomUUID(),
           role: "error",
           text: "Please enter your Gemini API key in the header before sending a message.",
+        },
+      ]);
+      return;
+    }
+
+    if (!file?.data || !file?.type) {
+      setMessages((prev) => [
+        ...prev,
+        { id: crypto.randomUUID(), role: "user", text: trimmed },
+        {
+          id: crypto.randomUUID(),
+          role: "error",
+          text: "Please upload a document before asking questions.",
         },
       ]);
       return;
@@ -89,9 +106,12 @@ Chat History: ${JSON.stringify(historySnapshot)}`,
     <section className="message-content">
       <h2>Chat</h2>
       {messages.length > 0 && (
-        <div className="chat">
+        <div className="chat" ref={chatRef}>
           {messages.map((msg) => (
-            <div className={msg.role} key={msg.id}>
+            <div
+              className={msg.role === "loader" ? "loader-wrap" : msg.role}
+              key={msg.id}
+            >
               {msg.role === "loader" ? (
                 <Loader />
               ) : (

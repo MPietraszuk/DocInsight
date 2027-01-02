@@ -22,7 +22,7 @@ section.message-content .chat {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  padding: 0.85rem;
+  padding: 0.85rem 0.85rem 1.25rem;
   margin: 0.75rem 0 1rem;
   background: var(--di-surface-subtle, #eef4f8);
   border: 1px solid var(--di-border, #e2e8f0);
@@ -36,12 +36,12 @@ section.message-content .chat {
 /* Message bubble wrappers */
 section.message-content .chat .user,
 section.message-content .chat .model,
-section.message-content .chat .loader,
 section.message-content .chat .error {
   max-width: 88%;
   padding: 0.7rem 0.9rem;
   border-radius: 14px;
   line-height: 1.55;
+  flex-shrink: 0;
 }
 
 section.message-content .chat .user {
@@ -59,20 +59,41 @@ section.message-content .chat .model {
   border-bottom-left-radius: 4px;
 }
 
-section.message-content .chat .loader {
-  align-self: flex-start;
-  background: var(--di-surface, #ffffff);
-  color: var(--di-muted, #4e657a);
-  border: 1px dashed var(--di-border, #e2e8f0);
-  font-style: italic;
-}
-
 section.message-content .chat .error {
   align-self: flex-start;
   background: var(--di-danger-bg, #fef2f2);
   color: var(--di-danger-text, #b91c1c);
   border: 1px solid var(--di-danger-border, #fecaca);
   font-size: 0.92rem;
+}
+
+/* Loader bubble */
+section.message-content .chat .loader-wrap {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.65rem 2.35rem;
+  margin: 0.25rem 0;
+  flex-shrink: 0;
+  background: var(--di-surface, #ffffff);
+  border: 1px solid var(--di-border, #e2e8f0);
+  border-radius: 14px;
+  border-bottom-left-radius: 4px;
+}
+
+/* Keep the animated dot itself free of bubble styling */
+section.message-content .chat .loader-wrap .loader,
+section.message-content .chat .loader.loader {
+  position: static;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
 }
 
 /* Markdown inside bubbles */
@@ -218,6 +239,11 @@ section.message-content .input-area .send:disabled {
   cursor: not-allowed;
 }
 
+section.message-content .chat .chat-anchor {
+  height: 0;
+  flex-shrink: 0;
+}
+
 /* iPad / Tablet & Desktop */
 @media (min-width: 768px) {
   section.message-content {
@@ -230,13 +256,12 @@ section.message-content .input-area .send:disabled {
   }
 
   section.message-content .chat {
-    padding: 1.1rem;
+    padding: 1.1rem 1.1rem 1.35rem;
     max-height: 60vh;
   }
 
   section.message-content .chat .user,
   section.message-content .chat .model,
-  section.message-content .chat .loader,
   section.message-content .chat .error {
     max-width: 78%;
     padding: 0.8rem 1rem;
@@ -256,8 +281,4 @@ section.message-content .input-area .send:disabled {
     min-width: 112px;
     white-space: nowrap;
   }
-}
-section.message-content .chat .chat-anchor {
-  height: 0;
-  flex-shrink: 0;
 }

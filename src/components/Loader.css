@@ -1,14 +1,27 @@
-/* HTML: <div class="loader"></div> */
 .loader {
-  margin: 0 auto;
-  width: 15px;
-  aspect-ratio: 1;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
+  flex: 0 0 auto;
   animation: l5 1s infinite linear alternate;
 }
+
 @keyframes l5 {
-    0%  {box-shadow: 20px 0 #000, -20px 0 #0002;background: #000 }
-    33% {box-shadow: 20px 0 #000, -20px 0 #0002;background: #0002}
-    66% {box-shadow: 20px 0 #0002,-20px 0 #000; background: #0002}
-    100%{box-shadow: 20px 0 #0002,-20px 0 #000; background: #000 }
+  0% {
+    box-shadow: 18px 0 var(--di-primary, #0f6cbd), -18px 0 rgba(15, 108, 189, 0.25);
+    background: var(--di-primary, #0f6cbd);
+  }
+  33% {
+    box-shadow: 18px 0 var(--di-primary, #0f6cbd), -18px 0 rgba(15, 108, 189, 0.25);
+    background: rgba(15, 108, 189, 0.25);
+  }
+  66% {
+    box-shadow: 18px 0 rgba(15, 108, 189, 0.25), -18px 0 var(--di-primary, #0f6cbd);
+    background: rgba(15, 108, 189, 0.25);
+  }
+  100% {
+    box-shadow: 18px 0 rgba(15, 108, 189, 0.25), -18px 0 var(--di-primary, #0f6cbd);
+    background: var(--di-primary, #0f6cbd);
+  }
 }

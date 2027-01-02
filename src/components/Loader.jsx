@@ -1,7 +1,7 @@
 import "./Loader.css";
 
 function Loader() {
-  return <div className="loader"></div>;
+  return <span className="loader" aria-label="Thinking" />;
 }
 
 export default Loader;
